@@ -2,6 +2,18 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Local API
+
+Set `VITE_API_BASE_URL` to the API server's base URL. For local development, copy
+`.env.example` to `.env.development.local`. Set the same variable to the deployed
+API URL in the production hosting environment. The API must allow the frontend
+origin (`http://localhost:5173` in development) through CORS. Restart the Vite dev
+server after changing environment variables.
+
+The frontend loads surnames from `GET /surnoms`. It accepts a list of surname
+strings during migration, but the preferred response is a list of objects with
+`id` and `surnom` properties so future game requests can use stable IDs.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

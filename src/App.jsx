@@ -3,8 +3,11 @@ import FilterPanel from './components/FilterPanel'
 import GameInfoPanel from './components/GameInfoPanel'
 import GuessHistory from './components/GuessHistory'
 import GuessPanel from './components/GuessPanel'
+import useFanfaronNames from './hooks/useFanfaronNames'
 
 function App() {
+  const { fanfarons, isLoading, error, retry } = useFanfaronNames()
+
   return (
     <main className="game-layout">
       <header className="game-layout__header">
@@ -18,7 +21,12 @@ function App() {
       <GameInfoPanel />
 
       <div className="game-layout__controls">
-        <GuessPanel />
+        <GuessPanel
+          fanfarons={fanfarons}
+          isLoading={isLoading}
+          error={error}
+          onRetry={retry}
+        />
         <FilterPanel />
       </div>
 
