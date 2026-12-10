@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import GuessResultsTable from './GuessResultsTable'
 
 function normalizeSearchText(value) {
@@ -18,10 +18,27 @@ function GuessPanel({
   submissionError,
   latestResponse,
 }) {
+  const fieldRef = useRef(null)
+  const inputRef = useRef(null)
   const [query, setQuery] = useState('')
   const [selectedFanfaron, setSelectedFanfaron] = useState(null)
   const [isSuggestionListOpen, setIsSuggestionListOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1)
+
+  useEffect(() => {
+    function handleDocumentPointerDown(event) {
+      if (fieldRef.current?.contains(event.target)) {
+        return
+      }
+
+      inputRef.current?.blur()
+      setIsSuggestionListOpen(false)
+      setActiveSuggestionIndex(-1)
+    }
+
+    document.addEventListener('pointerdown', handleDocumentPointerDown)
+    return () => document.removeEventListener('pointerdown', handleDocumentPointerDown)
+  }, [])
 
   const filteredFanfarons = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query.trim())
@@ -85,7 +102,14 @@ function GuessPanel({
 
   async function handleProposerClick() {
     if (!selectedFanfaron || isSubmitting) return
-    await onSubmit(selectedFanfaron.id)
+    const result = await onSubmit(selectedFanfaron.id)
+    if (result) {
+      setQuery('')
+      setSelectedFanfaron(null)
+      setIsSuggestionListOpen(false)
+      setActiveSuggestionIndex(-1)
+      inputRef.current?.blur()
+    }
   }
 
   return (
@@ -98,11 +122,12 @@ function GuessPanel({
       </p>
 
       <div className="game-guess__form">
-        <div className="game-guess__field">
+        <div className="game-guess__field" ref={fieldRef}>
           <label htmlFor="game-guess-name">Surnom du Fanfaron</label>
           <div className="game-guess__suggestion-container">
             <input
               className="game-guess__input"
+              ref={inputRef}
               id="game-guess-name"
               type="text"
               placeholder="Surnom"
@@ -122,6 +147,10 @@ function GuessPanel({
               value={query}
               onChange={handleInputChange}
               onKeyDown={handleInputKeyDown}
+              onBlur={() => {
+                setIsSuggestionListOpen(false)
+                setActiveSuggestionIndex(-1)
+              }}
               onFocus={() => {
                 if (!selectedFanfaron) {
                   setIsSuggestionListOpen(true)

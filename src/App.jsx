@@ -34,6 +34,8 @@ function App() {
     if (result) {
       setHistory((previousHistory) => [result, ...previousHistory])
     }
+
+    return result
   }
 
   function handleFilterChange(attribute, value) {
