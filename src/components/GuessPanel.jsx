@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import useProposition from '../hooks/useProposition'
 
 function normalizeSearchText(value) {
   return value
@@ -12,6 +13,7 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
   const [selectedFanfaron, setSelectedFanfaron] = useState(null)
   const [isSuggestionListOpen, setIsSuggestionListOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1)
+  const { submit, isSubmitting, response } = useProposition()
 
   const filteredFanfarons = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query.trim())
@@ -72,7 +74,10 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
       selectFanfaron(filteredFanfarons[activeSuggestionIndex])
     }
   }
-
+  async function handleProposerClick() {
+    if (!selectedFanfaron) return
+    await submit(selectedFanfaron.id)
+  }
   return (
     <section className="game-panel game-guess" aria-labelledby="game-guess-title">
       <h2 className="game-panel__heading" id="game-guess-title">
@@ -90,7 +95,7 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
               className="game-guess__input"
               id="game-guess-name"
               type="text"
-              placeholder="Commencez à saisir un surnom"
+              placeholder="Surnom"
               autoComplete="off"
               role="combobox"
               aria-autocomplete="list"
@@ -136,7 +141,7 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
             )}
           </div>
         </div>
-        <button className="game-button" type="button" disabled>
+        <button className="game-button" type="button" onClick={handleProposerClick}>
           Proposer
         </button>
       </div>
@@ -161,13 +166,6 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
           {filteredFanfarons.length > 0
             ? `${filteredFanfarons.length} suggestion(s) disponible(s).`
             : 'Aucun surnom ne correspond à cette recherche.'}
-        </p>
-      )}
-
-      {!isLoading && !error && selectedFanfaron && (
-        <p className="game-guess__suggestions" role="status">
-          Surnom sélectionné : {selectedFanfaron.surnom}. L’envoi des propositions sera connecté
-          avec l’endpoint de jeu.
         </p>
       )}
 

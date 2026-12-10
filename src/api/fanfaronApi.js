@@ -18,12 +18,12 @@ export async function fetchFanfarons(signal) {
   )
 }
 
-export async function postGuess(guess, signal) {
+export async function postProposition(id, signal) {
   if (!API_BASE_URL) {
     throw new Error('Configurez VITE_API_BASE_URL pour joindre le serveur des Fanfaron.')
   }
 
-  const request = `${API_BASE_URL}/propositions?surnom=${encodeURIComponent(guess)}`
+  const request = `${API_BASE_URL}/proposition?id=${id}`
   const response = await fetch(request, { signal })
 
   if (!response.ok) {

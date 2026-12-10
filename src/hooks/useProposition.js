@@ -1,0 +1,27 @@
+import { useCallback, useEffect, useState } from 'react'
+import { postProposition  } from '../api/fanfaronApi'
+
+
+
+function useProposition() {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState('')
+  const [response, setResponse] = useState(null)
+
+  async function submit(id) {
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      const result = await postProposition(id)
+      setResponse(result)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'La proposition a échoué.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return { submit, isSubmitting, error, response }
+}
+export default useProposition
