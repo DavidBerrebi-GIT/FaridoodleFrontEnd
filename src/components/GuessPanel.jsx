@@ -10,6 +10,7 @@ function normalizeSearchText(value) {
 
 function GuessPanel({
   fanfarons,
+  hasActiveFilters,
   isLoading,
   error,
   onRetry,
@@ -50,6 +51,9 @@ function GuessPanel({
       normalizeSearchText(fanfaron.surnom).includes(normalizedQuery),
     )
   }, [fanfarons, query])
+  const canShowSuggestions = hasActiveFilters || query.trim().length > 0
+  const shouldShowSuggestions =
+    isSuggestionListOpen && canShowSuggestions && filteredFanfarons.length > 0
 
   function selectFanfaron(fanfaron) {
     setSelectedFanfaron(fanfaron)
@@ -70,7 +74,11 @@ function GuessPanel({
       return
     }
 
-    if (event.key === 'ArrowDown' && filteredFanfarons.length > 0) {
+    if (
+      event.key === 'ArrowDown' &&
+      canShowSuggestions &&
+      filteredFanfarons.length > 0
+    ) {
       event.preventDefault()
       setIsSuggestionListOpen(true)
       setActiveSuggestionIndex((index) =>
@@ -78,7 +86,11 @@ function GuessPanel({
       )
     }
 
-    if (event.key === 'ArrowUp' && filteredFanfarons.length > 0) {
+    if (
+      event.key === 'ArrowUp' &&
+      canShowSuggestions &&
+      filteredFanfarons.length > 0
+    ) {
       event.preventDefault()
       setIsSuggestionListOpen(true)
       setActiveSuggestionIndex(
@@ -91,7 +103,7 @@ function GuessPanel({
 
     if (
       event.key === 'Enter' &&
-      isSuggestionListOpen &&
+      shouldShowSuggestions &&
       activeSuggestionIndex >= 0 &&
       filteredFanfarons.length > 0
     ) {
@@ -134,10 +146,10 @@ function GuessPanel({
               autoComplete="off"
               role="combobox"
               aria-autocomplete="list"
-              aria-expanded={isSuggestionListOpen && filteredFanfarons.length > 0}
+              aria-expanded={shouldShowSuggestions}
               aria-controls="game-guess-suggestions"
               aria-activedescendant={
-                isSuggestionListOpen &&
+                shouldShowSuggestions &&
                 activeSuggestionIndex >= 0 &&
                 filteredFanfarons.length > 0
                   ? `game-guess-suggestion-${activeSuggestionIndex}`
@@ -153,11 +165,11 @@ function GuessPanel({
               }}
               onFocus={() => {
                 if (!selectedFanfaron) {
-                  setIsSuggestionListOpen(true)
+                  setIsSuggestionListOpen(canShowSuggestions)
                 }
               }}
             />
-            {isSuggestionListOpen && filteredFanfarons.length > 0 && (
+            {shouldShowSuggestions && (
               <ul
                 className="game-guess__suggestion-list"
                 id="game-guess-suggestions"
@@ -227,7 +239,9 @@ function GuessPanel({
 
       {!isLoading && !error && !query.trim() && (
         <p className="game-guess__suggestions" role="status">
-          Cliquez sur le champ pour voir les surnoms disponibles, ou commencez à saisir.
+          {hasActiveFilters
+            ? 'Cliquez sur le champ pour voir les surnoms filtrés, ou commencez à saisir.'
+            : 'Saisissez quelques lettres ou activez un filtre pour afficher des suggestions.'}
         </p>
       )}
 

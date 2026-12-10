@@ -69,6 +69,7 @@ function App() {
         <GuessPanel
           key={`${filters.promoEntrante}|${filters.pupitre}|${filters.role}`}
           fanfarons={fanfarons}
+          hasActiveFilters={Object.values(filters).some((value) => value !== '')}
           isLoading={isLoading}
           error={error}
           onRetry={retry}
