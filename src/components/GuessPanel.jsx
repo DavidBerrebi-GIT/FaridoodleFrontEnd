@@ -22,10 +22,11 @@ function GuessPanel({
   const [selectedFanfaron, setSelectedFanfaron] = useState(null)
   const [isSuggestionListOpen, setIsSuggestionListOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1)
+
   const filteredFanfarons = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query.trim())
     if (!normalizedQuery) {
-      return []
+      return fanfarons
     }
 
     return fanfarons.filter((fanfaron) =>
@@ -197,7 +198,7 @@ function GuessPanel({
 
       {!isLoading && !error && !query.trim() && (
         <p className="game-guess__suggestions" role="status">
-          Commencez à saisir un surnom pour afficher les suggestions.
+          Cliquez sur le champ pour voir les surnoms disponibles, ou commencez à saisir.
         </p>
       )}
 

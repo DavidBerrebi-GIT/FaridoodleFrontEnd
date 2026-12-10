@@ -4,11 +4,23 @@ import FilterPanel from './components/FilterPanel'
 import GameInfoPanel from './components/GameInfoPanel'
 import GuessHistory from './components/GuessHistory'
 import GuessPanel from './components/GuessPanel'
+import useFanfaronFilterOptions from './hooks/useFanfaronFilterOptions'
 import useFanfaronNames from './hooks/useFanfaronNames'
 import useProposition from './hooks/useProposition'
 
 function App() {
-  const { fanfarons, isLoading, error, retry } = useFanfaronNames()
+  const [filters, setFilters] = useState({
+    promoEntrante: '',
+    pupitre: '',
+    role: '',
+  })
+  const { fanfarons, isLoading, error, retry } = useFanfaronNames(filters)
+  const {
+    options: filterOptions,
+    isLoading: areFilterOptionsLoading,
+    error: filterOptionsError,
+    retry: retryFilterOptions,
+  } = useFanfaronFilterOptions()
   const {
     submit,
     isSubmitting,
@@ -22,6 +34,21 @@ function App() {
     if (result) {
       setHistory((previousHistory) => [result, ...previousHistory])
     }
+  }
+
+  function handleFilterChange(attribute, value) {
+    setFilters((currentFilters) => ({
+      ...currentFilters,
+      [attribute]: value,
+    }))
+  }
+
+  function handleResetFilters() {
+    setFilters({
+      promoEntrante: '',
+      pupitre: '',
+      role: '',
+    })
   }
 
   return (
@@ -38,6 +65,7 @@ function App() {
 
       <div className="game-layout__controls">
         <GuessPanel
+          key={`${filters.promoEntrante}|${filters.pupitre}|${filters.role}`}
           fanfarons={fanfarons}
           isLoading={isLoading}
           error={error}
@@ -47,7 +75,18 @@ function App() {
           submissionError={submissionError}
           latestResponse={latestResponse}
         />
-        <FilterPanel />
+        <FilterPanel
+          filters={filters}
+          options={filterOptions}
+          isOptionsLoading={areFilterOptionsLoading}
+          optionsError={filterOptionsError}
+          onRetryOptions={retryFilterOptions}
+          onFilterChange={handleFilterChange}
+          onReset={handleResetFilters}
+          matchingCount={fanfarons.length}
+          isResultsLoading={isLoading}
+          resultsError={error}
+        />
       </div>
 
       <GuessHistory guesses={history} />

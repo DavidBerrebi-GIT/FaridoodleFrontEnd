@@ -10,9 +10,30 @@ API URL in the production hosting environment. The API must allow the frontend
 origin (`http://localhost:5173` in development) through CORS. Restart the Vite dev
 server after changing environment variables.
 
-The frontend loads surnames from `GET /surnoms`. It accepts a list of surname
-strings during migration, but the preferred response is a list of objects with
-`id` and `surnom` properties so future game requests can use stable IDs.
+The frontend loads filter options from `GET /filtres`:
+
+```json
+{
+  "promoEntrante": [2026],
+  "pupitre": ["Trombone", "Saxophone", "Gros", "Basse", "Trompette"],
+  "role": [
+    "President",
+    "ChefMu",
+    "Tresorier",
+    "RespoCom",
+    "RespoBière",
+    "RespoPrev",
+    "RoiDesBlairo",
+    "Blairo"
+  ]
+}
+```
+
+Candidate surnames come from `GET /fanfarons`, which returns a list of objects
+with `id` and `surnom` properties. The frontend sends selected filters as
+optional query parameters (`promoEntrante`, `pupitre`, and `role`); when multiple
+filters are selected, the API combines them with AND. The response contains only
+the candidate IDs and surnames.
 
 Submitting a guess calls `GET /proposition?id=<id>`. The response contains each
 displayed attribute as an object with its proposed value and whether it matches

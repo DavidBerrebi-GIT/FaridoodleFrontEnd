@@ -235,10 +235,13 @@
   color: var(--text-h);
 }
 
-.game-filter__note {
+.game-filter__status {
   margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--code-bg);
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .game-history__table-scroll {
