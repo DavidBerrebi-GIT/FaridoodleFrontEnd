@@ -8,11 +8,28 @@
 
 .game-layout__header {
   display: grid;
-  gap: 6px;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.game-layout__logo {
+  width: 104px;
+  height: 104px;
+  border: 2px solid var(--brand-gold);
+  border-radius: 50%;
+  background: var(--bg);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.game-layout__header-copy {
+  display: grid;
+  gap: 4px;
 }
 
 .game-layout__eyebrow {
-  color: var(--accent);
+  color: var(--brand-leaf);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -27,6 +44,33 @@
 
 .game-layout__intro {
   color: var(--text);
+}
+
+.game-theme-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--brand-leaf);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--brand-leaf);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.game-theme-toggle:hover {
+  background: var(--accent-bg);
+}
+
+.game-theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .game-layout__controls {
@@ -44,6 +88,18 @@
   border-radius: 12px;
   background: var(--bg);
   box-shadow: var(--shadow);
+}
+
+.game-guess {
+  border-top: 3px solid var(--accent);
+}
+
+.game-filter {
+  border-top: 3px solid var(--brand-gold);
+}
+
+.game-history {
+  border-top: 3px solid var(--brand-leaf);
 }
 
 .game-panel__heading {
@@ -167,7 +223,7 @@
   min-height: 44px;
   padding: 9px 16px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font: inherit;
@@ -230,9 +286,13 @@
 }
 
 .game-button--secondary {
-  border: 1px solid var(--border);
+  border: 1px solid var(--brand-leaf);
   background: transparent;
-  color: var(--text-h);
+  color: var(--brand-leaf);
+}
+
+.game-button--secondary:hover {
+  background: var(--accent-bg);
 }
 
 .game-filter__status {
@@ -391,6 +451,7 @@
   color: var(--text-h);
   font-size: 13px;
   font-weight: 700;
+  border-bottom: 2px solid var(--brand-gold);
 }
 
 .game-history__table tbody tr:last-child td {
@@ -448,6 +509,21 @@
   .game-layout__controls {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .game-layout__header {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .game-layout__logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .game-theme-toggle {
+    grid-column: 1 / -1;
+    justify-self: end;
   }
 
   .game-panel,

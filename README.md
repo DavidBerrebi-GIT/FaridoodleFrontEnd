@@ -54,6 +54,14 @@ The game is won when `surnom.correspond` is `true`. Replaying calls
 to the frontend. The target is currently shared between all clients, so
 replaying changes it for everyone.
 
+## Apparence
+
+The interface uses the Farigoule-inspired ivory, purple, leaf-green, and gold
+palette. The theme follows the operating system by default; the header toggle
+overrides it for the current browser tab. The optional `public/farigoule.png`
+logo is local-only and ignored by Git, so the interface hides it when it is
+absent.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .local/
+/public/farigoule.png
 
 # Editor directories and files
 .vscode/*
