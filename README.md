@@ -14,6 +14,19 @@ The frontend loads surnames from `GET /surnoms`. It accepts a list of surname
 strings during migration, but the preferred response is a list of objects with
 `id` and `surnom` properties so future game requests can use stable IDs.
 
+Submitting a guess calls `GET /proposition?id=<id>`. The response contains each
+displayed attribute as an object with its proposed value and whether it matches
+the target, for example:
+
+```json
+{
+  "surnom": { "valeur": "Débile Zola", "correspond": false },
+  "promoEntrante": { "valeur": 2026, "correspond": true },
+  "pupitre": { "valeur": "Trompette", "correspond": true },
+  "role": { "valeur": "Blairo", "correspond": false }
+}
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
