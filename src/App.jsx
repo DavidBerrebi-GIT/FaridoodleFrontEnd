@@ -1,12 +1,28 @@
+import { useState } from 'react'
 import './App.css'
 import FilterPanel from './components/FilterPanel'
 import GameInfoPanel from './components/GameInfoPanel'
 import GuessHistory from './components/GuessHistory'
 import GuessPanel from './components/GuessPanel'
 import useFanfaronNames from './hooks/useFanfaronNames'
+import useProposition from './hooks/useProposition'
 
 function App() {
   const { fanfarons, isLoading, error, retry } = useFanfaronNames()
+  const {
+    submit,
+    isSubmitting,
+    error: submissionError,
+    response: latestResponse,
+  } = useProposition()
+  const [history, setHistory] = useState([])
+
+  async function handleSubmitProposition(id) {
+    const result = await submit(id)
+    if (result) {
+      setHistory((previousHistory) => [result, ...previousHistory])
+    }
+  }
 
   return (
     <main className="game-layout">
@@ -18,7 +34,7 @@ function App() {
         </p>
       </header>
 
-      <GameInfoPanel />
+      <GameInfoPanel guessCount={history.length} />
 
       <div className="game-layout__controls">
         <GuessPanel
@@ -26,11 +42,15 @@ function App() {
           isLoading={isLoading}
           error={error}
           onRetry={retry}
+          onSubmit={handleSubmitProposition}
+          isSubmitting={isSubmitting}
+          submissionError={submissionError}
+          latestResponse={latestResponse}
         />
         <FilterPanel />
       </div>
 
-      <GuessHistory />
+      <GuessHistory guesses={history} />
     </main>
   )
 }

@@ -1,3 +1,5 @@
+import fanfaronAttributes from '../data/fanfaronAttributes'
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '')
 
 export async function fetchFanfarons(signal) {
@@ -31,6 +33,23 @@ export async function postProposition(id, signal) {
   }
 
   const guessData = await response.json()
+
+  const hasExpectedShape =
+    guessData &&
+    typeof guessData === 'object' &&
+    fanfaronAttributes.every((attribute) => {
+      const result = guessData[attribute.key]
+      return (
+        result &&
+        typeof result === 'object' &&
+        'valeur' in result &&
+        typeof result.correspond === 'boolean'
+      )
+    })
+
+  if (!hasExpectedShape) {
+    throw new Error('La réponse du serveur ne contient pas les résultats attendus.')
+  }
 
   return guessData
 }

@@ -1,9 +1,9 @@
-function GameInfoPanel() {
+function GameInfoPanel({ guessCount }) {
   return (
     <section className="game-info" aria-label="Informations de la partie">
       <div className="game-info__stat">
         <span className="game-info__label">Propositions faites</span>
-        <span className="game-info__value">0</span>
+        <span className="game-info__value">{guessCount}</span>
       </div>
 
       <div className="game-info__stat">

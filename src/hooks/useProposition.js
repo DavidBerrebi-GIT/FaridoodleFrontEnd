@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { postProposition  } from '../api/fanfaronApi'
-
-
+import { useState } from 'react'
+import { postProposition } from '../api/fanfaronApi'
 
 function useProposition() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -15,8 +13,10 @@ function useProposition() {
     try {
       const result = await postProposition(id)
       setResponse(result)
+      return result
     } catch (error) {
       setError(error instanceof Error ? error.message : 'La proposition a échoué.')
+      return null
     } finally {
       setIsSubmitting(false)
     }
@@ -24,4 +24,5 @@ function useProposition() {
 
   return { submit, isSubmitting, error, response }
 }
+
 export default useProposition

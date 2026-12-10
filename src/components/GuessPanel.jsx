@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import useProposition from '../hooks/useProposition'
+import GuessResultsTable from './GuessResultsTable'
 
 function normalizeSearchText(value) {
   return value
@@ -8,13 +8,20 @@ function normalizeSearchText(value) {
     .toLocaleLowerCase('fr')
 }
 
-function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
+function GuessPanel({
+  fanfarons,
+  isLoading,
+  error,
+  onRetry,
+  onSubmit,
+  isSubmitting,
+  submissionError,
+  latestResponse,
+}) {
   const [query, setQuery] = useState('')
   const [selectedFanfaron, setSelectedFanfaron] = useState(null)
   const [isSuggestionListOpen, setIsSuggestionListOpen] = useState(false)
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1)
-  const { submit, isSubmitting, response } = useProposition()
-
   const filteredFanfarons = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query.trim())
     if (!normalizedQuery) {
@@ -74,10 +81,12 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
       selectFanfaron(filteredFanfarons[activeSuggestionIndex])
     }
   }
+
   async function handleProposerClick() {
-    if (!selectedFanfaron) return
-    await submit(selectedFanfaron.id)
+    if (!selectedFanfaron || isSubmitting) return
+    await onSubmit(selectedFanfaron.id)
   }
+
   return (
     <section className="game-panel game-guess" aria-labelledby="game-guess-title">
       <h2 className="game-panel__heading" id="game-guess-title">
@@ -141,10 +150,27 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
             )}
           </div>
         </div>
-        <button className="game-button" type="button" onClick={handleProposerClick}>
-          Proposer
+        <button
+          className="game-button"
+          type="button"
+          onClick={handleProposerClick}
+          disabled={!selectedFanfaron || isSubmitting}
+        >
+          {isSubmitting ? 'Envoi…' : 'Proposer'}
         </button>
       </div>
+
+      {isSubmitting && (
+        <p className="game-guess__suggestions" role="status">
+          Envoi de la proposition…
+        </p>
+      )}
+
+      {submissionError && (
+        <p className="game-guess__error" role="alert">
+          {submissionError}
+        </p>
+      )}
 
       {isLoading && (
         <p className="game-guess__suggestions" role="status">
@@ -177,7 +203,11 @@ function GuessPanel({ fanfarons, isLoading, error, onRetry }) {
 
       <div className="game-guess__latest" aria-live="polite">
         <h3 className="game-guess__latest-title">Retour de la dernière proposition</h3>
-        <p>Les indices par attribut apparaîtront ici.</p>
+        {latestResponse ? (
+          <GuessResultsTable guesses={[latestResponse]} ariaLabel="Dernière proposition" />
+        ) : (
+          <p>Les indices par attribut apparaîtront ici.</p>
+        )}
       </div>
     </section>
   )
