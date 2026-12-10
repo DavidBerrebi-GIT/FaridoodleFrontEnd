@@ -48,6 +48,12 @@ the target, for example:
 }
 ```
 
+The game is won when `surnom.correspond` is `true`. Replaying calls
+`POST /nouvelleCibleAleatoire`, which draws a new global target. Any successful
+2xx response is accepted, and its body is ignored so the target is not exposed
+to the frontend. The target is currently shared between all clients, so
+replaying changes it for everyone.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

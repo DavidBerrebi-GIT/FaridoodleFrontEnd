@@ -76,3 +76,17 @@ export async function postProposition(id, signal) {
 
   return guessData
 }
+
+export async function startNewGame() {
+  if (!API_BASE_URL) {
+    throw new Error('Configurez VITE_API_BASE_URL pour joindre le serveur des Fanfaron.')
+  }
+
+  const response = await fetch(`${API_BASE_URL}/nouvelleCibleAleatoire`, {
+    method: 'POST',
+  })
+
+  if (!response.ok) {
+    throw new Error(`Le serveur a répondu avec le statut ${response.status}.`)
+  }
+}

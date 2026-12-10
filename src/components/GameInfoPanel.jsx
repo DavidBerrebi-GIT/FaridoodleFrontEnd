@@ -1,4 +1,4 @@
-function GameInfoPanel({ guessCount }) {
+function GameInfoPanel({ guessCount, isWon }) {
   return (
     <section className="game-info" aria-label="Informations de la partie">
       <div className="game-info__stat">
@@ -8,7 +8,9 @@ function GameInfoPanel({ guessCount }) {
 
       <div className="game-info__stat">
         <span className="game-info__label">État de la partie</span>
-        <span className="game-info__value">En attente</span>
+        <span className="game-info__value">
+          {isWon ? 'Fanfaron trouvé' : guessCount > 0 ? 'En cours' : 'En attente'}
+        </span>
       </div>
 
       <p className="game-info__rules">

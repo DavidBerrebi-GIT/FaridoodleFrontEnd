@@ -22,7 +22,12 @@ function useProposition() {
     }
   }
 
-  return { submit, isSubmitting, error, response }
+  function reset() {
+    setError('')
+    setResponse(null)
+  }
+
+  return { submit, isSubmitting, error, response, reset }
 }
 
 export default useProposition
