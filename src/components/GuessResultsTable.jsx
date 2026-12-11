@@ -4,6 +4,7 @@ function GuessResultsTable({
   guesses,
   emptyMessage,
   ariaLabel = 'Résultats de la proposition',
+  showSurnameDirection = true,
 }) {
   return (
     <div
@@ -34,7 +35,40 @@ function GuessResultsTable({
               <tr key={`${guess.surnom.valeur}-${index}`}>
                 {fanfaronAttributes.map((attribute) => {
                   const result = guess[attribute.key]
-                  const matches = result.correspond
+                  const direction =
+                    attribute.key === 'surnom' && !showSurnameDirection
+                      ? undefined
+                      : result.directionCible
+                  const isDirectional =
+                    attribute.key === 'promoEntrante' ||
+                    (attribute.key === 'surnom' && direction !== undefined)
+                  const matches = isDirectional
+                    ? direction === 0
+                    : attribute.key === 'surnom'
+                      ? guess.etat === 'gagne'
+                      : result.correspond
+                  const marker = isDirectional
+                    ? direction === -1
+                      ? '↑'
+                      : direction === 1
+                        ? '↓'
+                        : '✓'
+                    : matches
+                      ? '✓'
+                      : '×'
+                  const markerLabel = isDirectional
+                    ? direction === -1
+                      ? attribute.key === 'promoEntrante'
+                        ? 'La promo cible est plus élevée'
+                        : 'Le surnom cible vient après dans l’ordre alphabétique'
+                      : direction === 1
+                        ? attribute.key === 'promoEntrante'
+                          ? 'La promo cible est plus basse'
+                          : 'Le surnom cible vient avant dans l’ordre alphabétique'
+                        : 'Correspond'
+                    : matches
+                      ? 'Correspond'
+                      : 'Ne correspond pas'
 
                   return (
                     <td
@@ -48,9 +82,9 @@ function GuessResultsTable({
                       <span>{result.valeur}</span>
                       <span
                         className="game-history__result-marker"
-                        aria-label={matches ? 'Correspond' : 'Ne correspond pas'}
+                        aria-label={markerLabel}
                       >
-                        {matches ? 'V' : 'X'}
+                        {marker}
                       </span>
                     </td>
                   )

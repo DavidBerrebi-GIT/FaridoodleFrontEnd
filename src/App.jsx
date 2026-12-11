@@ -1,14 +1,9 @@
 import { useState } from 'react'
 import './App.css'
-import FilterPanel from './components/FilterPanel'
-import GameInfoPanel from './components/GameInfoPanel'
-import GuessHistory from './components/GuessHistory'
-import GuessPanel from './components/GuessPanel'
-import VictoryModal from './components/VictoryModal'
-import { startNewGame } from './api/fanfaronApi'
+import { createGame } from './api/fanfaronApi'
+import GameSession from './components/GameSession'
+import GameSetupPanel from './components/GameSetupPanel'
 import useFanfaronFilterOptions from './hooks/useFanfaronFilterOptions'
-import useFanfaronNames from './hooks/useFanfaronNames'
-import useProposition from './hooks/useProposition'
 
 function getInitialTheme() {
   const savedTheme = window.sessionStorage.getItem('faridoodle-theme')
@@ -22,77 +17,38 @@ function getInitialTheme() {
 function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [hasBrandLogo, setHasBrandLogo] = useState(true)
-  const [filters, setFilters] = useState({
-    promoEntrante: '',
-    pupitre: '',
-    role: '',
-  })
-  const { fanfarons, isLoading, error, retry } = useFanfaronNames(filters)
+  const [game, setGame] = useState(null)
+  const [isStarting, setIsStarting] = useState(false)
+  const [startError, setStartError] = useState('')
   const {
     options: filterOptions,
     isLoading: areFilterOptionsLoading,
     error: filterOptionsError,
     retry: retryFilterOptions,
   } = useFanfaronFilterOptions()
-  const {
-    submit,
-    isSubmitting,
-    error: submissionError,
-    response: latestResponse,
-    reset: resetProposition,
-  } = useProposition()
-  const [history, setHistory] = useState([])
-  const [isWon, setIsWon] = useState(false)
-  const [isReplaying, setIsReplaying] = useState(false)
-  const [replayError, setReplayError] = useState('')
   const nextTheme = theme === 'light' ? 'dark' : 'light'
 
-  async function handleSubmitProposition(id) {
-    const result = await submit(id)
-    if (result) {
-      setHistory((previousHistory) => [result, ...previousHistory])
-      if (result.surnom.correspond) {
-        setIsWon(true)
-      }
-    }
-
-    return result
-  }
-
-  async function handleReplay() {
-    setIsReplaying(true)
-    setReplayError('')
+  async function handleStartGame(settings) {
+    setIsStarting(true)
+    setStartError('')
 
     try {
-      await startNewGame()
-      setHistory([])
-      handleResetFilters()
-      resetProposition()
-      setIsWon(false)
+      const createdGame = await createGame(settings)
+      setGame({ ...createdGame, settings })
     } catch (error) {
-      setReplayError(
+      setStartError(
         error instanceof Error
           ? error.message
-          : 'Une erreur inattendue est survenue pendant le redémarrage de la partie.',
+          : 'Une erreur inattendue est survenue pendant la création de la partie.',
       )
     } finally {
-      setIsReplaying(false)
+      setIsStarting(false)
     }
   }
 
-  function handleFilterChange(attribute, value) {
-    setFilters((currentFilters) => ({
-      ...currentFilters,
-      [attribute]: value,
-    }))
-  }
-
-  function handleResetFilters() {
-    setFilters({
-      promoEntrante: '',
-      pupitre: '',
-      role: '',
-    })
+  function handleReplay() {
+    setGame(null)
+    setStartError('')
   }
 
   function handleThemeToggle() {
@@ -102,7 +58,7 @@ function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
-      <main className="game-layout" inert={isWon}>
+      <main className="game-layout">
         <header className="game-layout__header">
           {hasBrandLogo && (
             <img
@@ -131,45 +87,28 @@ function App() {
           </button>
         </header>
 
-        <GameInfoPanel guessCount={history.length} isWon={isWon} />
-
-        <div className="game-layout__controls">
-          <GuessPanel
-            key={`${filters.promoEntrante}|${filters.pupitre}|${filters.role}`}
-            fanfarons={fanfarons}
-            hasActiveFilters={Object.values(filters).some((value) => value !== '')}
-            isLoading={isLoading}
-            error={error}
-            onRetry={retry}
-            onSubmit={handleSubmitProposition}
-            isSubmitting={isSubmitting}
-            submissionError={submissionError}
-            latestResponse={latestResponse}
+        {game ? (
+          <GameSession
+            key={game.partieId}
+            game={game}
+            filterOptions={filterOptions}
+            areFilterOptionsLoading={areFilterOptionsLoading}
+            filterOptionsError={filterOptionsError}
+            retryFilterOptions={retryFilterOptions}
+            onReplay={handleReplay}
           />
-          <FilterPanel
-            filters={filters}
+        ) : (
+          <GameSetupPanel
             options={filterOptions}
-            isOptionsLoading={areFilterOptionsLoading}
-            optionsError={filterOptionsError}
-            onRetryOptions={retryFilterOptions}
-            onFilterChange={handleFilterChange}
-            onReset={handleResetFilters}
-            matchingCount={fanfarons.length}
-            isResultsLoading={isLoading}
-            resultsError={error}
+            isLoading={areFilterOptionsLoading}
+            error={filterOptionsError}
+            onRetry={retryFilterOptions}
+            isStarting={isStarting}
+            startError={startError}
+            onStart={handleStartGame}
           />
-        </div>
-
-        <GuessHistory guesses={history} />
+        )}
       </main>
-      {isWon && (
-        <VictoryModal
-          guessCount={history.length}
-          isReplaying={isReplaying}
-          error={replayError}
-          onReplay={handleReplay}
-        />
-      )}
     </div>
   )
 }

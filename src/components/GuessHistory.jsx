@@ -1,6 +1,6 @@
 import GuessResultsTable from './GuessResultsTable'
 
-function GuessHistory({ guesses }) {
+function GuessHistory({ guesses, showSurnameDirection }) {
   return (
     <section className="game-panel game-history" aria-labelledby="game-history-title">
       <h2 className="game-panel__heading" id="game-history-title">
@@ -14,6 +14,7 @@ function GuessHistory({ guesses }) {
         guesses={guesses}
         emptyMessage="Aucune proposition pour le moment."
         ariaLabel="Historique défilant horizontalement"
+        showSurnameDirection={showSurnameDirection}
       />
 
     </section>

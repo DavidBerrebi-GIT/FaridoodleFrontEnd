@@ -8,7 +8,9 @@ Set `VITE_API_BASE_URL` to the API server's base URL. For local development, cop
 `.env.example` to `.env.development.local`. Set the same variable to the deployed
 API URL in the production hosting environment. The API must allow the frontend
 origin (`http://localhost:5173` in development) through CORS. Restart the Vite dev
-server after changing environment variables.
+server after changing environment variables. Game creation and proposals use
+`POST` with JSON, so the API must allow the `POST` method and `Content-Type`
+header for the frontend origin.
 
 The frontend loads filter options from `GET /filtres`:
 
@@ -35,24 +37,66 @@ optional query parameters (`promoEntrante`, `pupitre`, and `role`); when multipl
 filters are selected, the API combines them with AND. The response contains only
 the candidate IDs and surnames.
 
-Submitting a guess calls `GET /proposition?id=<id>`. The response contains each
-displayed attribute as an object with its proposed value and whether it matches
-the target, for example:
+The setup screen creates a server-managed game with `POST /parties`:
 
 ```json
 {
-  "surnom": { "valeur": "Débile Zola", "correspond": false },
-  "promoEntrante": { "valeur": 2026, "correspond": true },
+  "promoMin": 2020,
+  "promoMax": 2026,
+  "maxPropositions": 10,
+  "indiceOrdreSurnom": true
+}
+```
+
+`promoMin` and `promoMax` are inclusive. The server selects uniformly among all
+Fanfaron in that range; the range does not restrict guesses. `maxPropositions`
+is `5`, `10`, `15`, or `-1` for unlimited. The creation response must include a
+non-empty `partieId` and the initial `coupsRestants` (`-1` for unlimited).
+Creating a game abandons the account's previous active game while preserving
+its proposal history.
+
+```json
+{
+  "partieId": "game-id",
+  "coupsRestants": 10
+}
+```
+
+Submitting a guess calls
+`POST /parties/{partieId}/propositions` with `{"fanfaronId": 123}`. The response
+uses `etat` values `en_cours`, `gagne`, or `perdu`, and includes
+`coupsRestants` (`-1` means unlimited) and the guessed attribute values:
+
+```json
+{
+  "etat": "en_cours",
+  "coupsRestants": 9,
+  "surnom": { "valeur": "az", "directionCible": 1 },
+  "promoEntrante": { "valeur": 2018, "directionCible": -1 },
   "pupitre": { "valeur": "Trompette", "correspond": true },
   "role": { "valeur": "Blairo", "correspond": false }
 }
 ```
 
-The game is won when `surnom.correspond` is `true`. Replaying calls
-`POST /nouvelleCibleAleatoire`, which draws a new global target. Any successful
-2xx response is accepted, and its body is ignored so the target is not exposed
-to the frontend. The target is currently shared between all clients, so
-replaying changes it for everyone.
+`directionCible` is `-1` when the guess is lower/before the target, `0` when
+equal, and `1` when higher/after it. The surname direction is omitted when
+`indiceOrdreSurnom` is false. Promo direction is always present. Surnames are
+compared without case or accent differences. Repeated valid guesses consume a
+proposal; unknown Fanfaron IDs and malformed requests do not.
+
+When a game is lost, the frontend requests
+`GET /parties/{partieId}/cible`. This endpoint returns only the target's public
+game attributes (`surnom`, `promoEntrante`, `pupitre`, `role`) and must verify
+that the authenticated account owns the game and that its state is `perdu`.
+Return `404` for an unknown game or one owned by another account, and `409` if
+the current account's game is not lost. The target must not be included in the
+creation or guess responses before the loss.
+
+Authentication is a prerequisite for these game endpoints and is not yet
+implemented in the frontend. The API must derive the account identity from its
+verified authentication mechanism, not from a client-supplied user ID. The
+frontend does not restore an active game after a page refresh; a proposal
+history retrieval endpoint is planned separately.
 
 ## Apparence
 

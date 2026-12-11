@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { postProposition } from '../api/fanfaronApi'
 
-function useProposition() {
+function useProposition(partieId) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [response, setResponse] = useState(null)
@@ -11,7 +11,7 @@ function useProposition() {
     setError('')
 
     try {
-      const result = await postProposition(id)
+      const result = await postProposition(partieId, id)
       setResponse(result)
       return result
     } catch (error) {

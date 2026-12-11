@@ -18,6 +18,8 @@ function GuessPanel({
   isSubmitting,
   submissionError,
   latestResponse,
+  isGameOver,
+  showSurnameDirection,
 }) {
   const fieldRef = useRef(null)
   const inputRef = useRef(null)
@@ -155,7 +157,7 @@ function GuessPanel({
                   ? `game-guess-suggestion-${activeSuggestionIndex}`
                   : undefined
               }
-              disabled={isLoading || Boolean(error)}
+              disabled={isGameOver || isLoading || Boolean(error)}
               value={query}
               onChange={handleInputChange}
               onKeyDown={handleInputKeyDown}
@@ -196,7 +198,7 @@ function GuessPanel({
           className="game-button"
           type="button"
           onClick={handleProposerClick}
-          disabled={!selectedFanfaron || isSubmitting}
+          disabled={isGameOver || !selectedFanfaron || isSubmitting}
         >
           {isSubmitting ? 'Envoi…' : 'Proposer'}
         </button>
@@ -248,7 +250,11 @@ function GuessPanel({
       <div className="game-guess__latest" aria-live="polite">
         <h3 className="game-guess__latest-title">Retour de la dernière proposition</h3>
         {latestResponse ? (
-          <GuessResultsTable guesses={[latestResponse]} ariaLabel="Dernière proposition" />
+          <GuessResultsTable
+            guesses={[latestResponse]}
+            ariaLabel="Dernière proposition"
+            showSurnameDirection={showSurnameDirection}
+          />
         ) : (
           <p>Les indices par attribut apparaîtront ici.</p>
         )}
