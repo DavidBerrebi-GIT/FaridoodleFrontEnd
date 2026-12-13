@@ -109,7 +109,7 @@ export async function postProposition(partieId, fanfaronId, signal) {
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fanfaronId }),
+      body: JSON.stringify(fanfaronId),
       signal,
     },
   )

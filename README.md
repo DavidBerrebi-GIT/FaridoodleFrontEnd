@@ -63,7 +63,8 @@ its proposal history.
 ```
 
 Submitting a guess calls
-`POST /parties/{partieId}/propositions` with `{"fanfaronId": 123}`. The response
+`POST /parties/{partieId}/propositions` with the selected Fanfaron ID as the
+raw JSON number (for example `123`, not `{"fanfaronId": 123}`). The response
 uses `etat` values `en_cours`, `gagne`, or `perdu`, and includes
 `coupsRestants` (`-1` means unlimited) and the guessed attribute values:
 
