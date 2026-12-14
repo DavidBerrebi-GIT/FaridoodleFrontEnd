@@ -80,9 +80,8 @@
 
 .game-layout__controls {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-  align-items: stretch;
 }
 
 .game-panel,
@@ -465,6 +464,7 @@
 
 .game-filter__fields {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
@@ -741,6 +741,10 @@
   .game-layout__controls {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .game-filter__fields {
+    grid-template-columns: 1fr;
   }
 
   .game-layout__header {

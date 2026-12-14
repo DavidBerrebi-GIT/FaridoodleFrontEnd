@@ -92,6 +92,18 @@ function GameSession({
         />
 
         <div className="game-layout__controls">
+          <FilterPanel
+            filters={filters}
+            options={filterOptions}
+            isOptionsLoading={areFilterOptionsLoading}
+            optionsError={filterOptionsError}
+            onRetryOptions={retryFilterOptions}
+            onFilterChange={handleFilterChange}
+            onReset={handleResetFilters}
+            matchingCount={fanfarons.length}
+            isResultsLoading={isLoading}
+            resultsError={error}
+          />
           <GuessPanel
             key={`${filters.promoEntrante}|${filters.pupitre}|${filters.role}`}
             fanfarons={fanfarons}
@@ -105,18 +117,6 @@ function GameSession({
             latestResponse={latestResponse}
             isGameOver={isOver}
             showSurnameDirection={game.settings.indiceOrdreSurnom}
-          />
-          <FilterPanel
-            filters={filters}
-            options={filterOptions}
-            isOptionsLoading={areFilterOptionsLoading}
-            optionsError={filterOptionsError}
-            onRetryOptions={retryFilterOptions}
-            onFilterChange={handleFilterChange}
-            onReset={handleResetFilters}
-            matchingCount={fanfarons.length}
-            isResultsLoading={isLoading}
-            resultsError={error}
           />
         </div>
 
