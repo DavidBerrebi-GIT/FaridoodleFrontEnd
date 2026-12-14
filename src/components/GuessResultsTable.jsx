@@ -40,31 +40,37 @@ function GuessResultsTable({
                     attribute.key === 'surnom' && !showSurnameDirection
                       ? undefined
                       : result.directionCible
+                  const displayDirection =
+                    attribute.key === 'promoEntrante' ? -direction : direction
                   const isDirectional =
                     attribute.key === 'promoEntrante' ||
-                    (attribute.key === 'surnom' && direction !== undefined)
+                    (attribute.key === 'surnom' && displayDirection !== undefined)
                   const matches = isDirectional
-                    ? direction === 0
+                    ? displayDirection === 0
                     : attribute.key === 'surnom'
                       ? guess.etat === 'gagne'
                       : result.correspond
                   const marker = isDirectional
-                    ? direction === -1
-                      ? '↑'
-                      : direction === 1
-                        ? '↓'
-                        : '✓'
+                    ? displayDirection === 0
+                      ? '✓'
+                      : attribute.key === 'surnom'
+                        ? displayDirection === -1
+                          ? '→'
+                          : '←'
+                        : displayDirection === -1
+                          ? '↑'
+                          : '↓'
                     : matches
                       ? '✓'
                       : '×'
                   const markerLabel = isDirectional
-                    ? direction === -1
+                    ? displayDirection === -1
                       ? attribute.key === 'promoEntrante'
-                        ? 'La promo cible est plus élevée'
+                        ? "L'année d'étude de la cible est plus élevée"
                         : 'Le surnom cible vient après dans l’ordre alphabétique'
-                      : direction === 1
+                      : displayDirection === 1
                         ? attribute.key === 'promoEntrante'
-                          ? 'La promo cible est plus basse'
+                          ? "L'année d'étude de la cible est plus basse"
                           : 'Le surnom cible vient avant dans l’ordre alphabétique'
                         : 'Correspond'
                     : matches

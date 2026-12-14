@@ -86,8 +86,11 @@ uses `etat` values `en_cours`, `gagne`, or `perdu`, and includes
 `directionCible` is `-1` when the guess is lower/before the target, `0` when
 equal, and `1` when higher/after it. The surname direction is omitted when
 `indiceOrdreSurnom` is false. Promo direction is always present. Surnames are
-compared without case or accent differences. Repeated valid guesses consume a
-proposal; unknown Fanfaron IDs and malformed requests do not.
+compared without case or accent differences; their arrows point left or right
+toward the target's lexicographic position. The frontend reverses the promo
+arrow direction because the `1A`, `2A`, etc. display order is inverse to the
+numeric `promoEntrante` year. Repeated valid guesses consume a proposal; unknown
+Fanfaron IDs and malformed requests do not.
 
 When a game is won or lost, the frontend requests
 `GET /parties/{partieId}/cible`. This endpoint returns only the target's public
