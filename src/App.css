@@ -430,8 +430,7 @@
   opacity: 0.55;
 }
 
-.game-guess__suggestions,
-.game-guess__latest {
+.game-guess__suggestions {
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: 8px;
@@ -450,16 +449,6 @@
   border-radius: 8px;
   color: var(--text-h);
   font-size: 14px;
-}
-
-.game-guess__latest-title {
-  margin: 0 0 4px;
-  color: var(--text-h);
-  font-size: 14px;
-}
-
-.game-guess__latest .game-history__table-scroll {
-  margin-top: 12px;
 }
 
 .game-filter__fields {

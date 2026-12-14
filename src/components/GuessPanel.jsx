@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import GuessResultsTable from './GuessResultsTable'
 
 function normalizeSearchText(value) {
   return value
@@ -17,9 +16,7 @@ function GuessPanel({
   onSubmit,
   isSubmitting,
   submissionError,
-  latestResponse,
   isGameOver,
-  showSurnameDirection,
 }) {
   const fieldRef = useRef(null)
   const inputRef = useRef(null)
@@ -246,19 +243,6 @@ function GuessPanel({
             : 'Saisissez quelques lettres ou activez un filtre pour afficher des suggestions.'}
         </p>
       )}
-
-      <div className="game-guess__latest" aria-live="polite">
-        <h3 className="game-guess__latest-title">Retour de la dernière proposition</h3>
-        {latestResponse ? (
-          <GuessResultsTable
-            guesses={[latestResponse]}
-            ariaLabel="Dernière proposition"
-            showSurnameDirection={showSurnameDirection}
-          />
-        ) : (
-          <p>Les indices par attribut apparaîtront ici.</p>
-        )}
-      </div>
     </section>
   )
 }

@@ -34,7 +34,6 @@ function GameSession({
     submit,
     isSubmitting,
     error: submissionError,
-    response: latestResponse,
   } = useProposition(game.partieId)
   const isOver = etat === 'gagne' || etat === 'perdu'
 
@@ -114,9 +113,7 @@ function GameSession({
             onSubmit={handleSubmitProposition}
             isSubmitting={isSubmitting}
             submissionError={submissionError}
-            latestResponse={latestResponse}
             isGameOver={isOver}
-            showSurnameDirection={game.settings.indiceOrdreSurnom}
           />
         </div>
 
