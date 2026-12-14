@@ -1,3 +1,5 @@
+import { enXA } from '../utils/promoEntrante'
+
 function GameResultModal({
   gameState,
   guessCount,
@@ -58,7 +60,7 @@ function GameResultModal({
                   </div>
                   <div>
                     <dt>Promo entrante</dt>
-                    <dd>{target.promoEntrante}</dd>
+                    <dd>{enXA(target.promoEntrante)}</dd>
                   </div>
                   <div>
                     <dt>Pupitre</dt>

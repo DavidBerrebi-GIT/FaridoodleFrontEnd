@@ -1,4 +1,5 @@
 import fanfaronAttributes from '../data/fanfaronAttributes'
+import { enXA } from '../utils/promoEntrante'
 
 function GuessResultsTable({
   guesses,
@@ -79,7 +80,11 @@ function GuessResultsTable({
                       }`}
                       key={attribute.key}
                     >
-                      <span>{result.valeur}</span>
+                      <span>
+                        {attribute.key === 'promoEntrante'
+                          ? enXA(result.valeur)
+                          : result.valeur}
+                      </span>
                       <span
                         className="game-history__result-marker"
                         aria-label={markerLabel}
