@@ -4,12 +4,14 @@ function GameResultModal({
   gameState,
   guessCount,
   target,
+  winningSurname,
   isLoadingTarget,
   targetError,
   onRetryTarget,
   onReplay,
 }) {
   const isWon = gameState === 'gagne'
+  const targetSurname = target?.surnom || winningSurname
 
   return (
     <div className="game-victory__overlay">
@@ -35,46 +37,44 @@ function GameResultModal({
         </h2>
         <p className="game-victory__description" id="game-result-description">
           {isWon
-            ? `Tu as trouvé le Fanfaron en ${guessCount} coup${guessCount === 1 ? '' : 's'}.`
+            ? `Tu as trouvé ${targetSurname || 'le Fanfaron'} en ${guessCount} coup${guessCount === 1 ? '' : 's'}.`
             : `Tu as utilisé tes ${guessCount} propositions.`}
         </p>
 
-        {!isWon && (
-          <div className="game-result__target" aria-live="polite">
-            {isLoadingTarget && <p role="status">Révélation de la cible…</p>}
-            {targetError && (
-              <div className="game-guess__error" role="alert">
-                <p>{targetError}</p>
-                <button className="game-button game-button--secondary" type="button" onClick={onRetryTarget}>
-                  Réessayer
-                </button>
-              </div>
-            )}
-            {target && (
-              <>
-                <h3>C’était :</h3>
-                <dl>
-                  <div>
-                    <dt>Surnom</dt>
-                    <dd>{target.surnom}</dd>
-                  </div>
-                  <div>
-                    <dt>Promo entrante</dt>
-                    <dd>{enXA(target.promoEntrante)}</dd>
-                  </div>
-                  <div>
-                    <dt>Pupitre</dt>
-                    <dd>{target.pupitre}</dd>
-                  </div>
-                  <div>
-                    <dt>Rôle</dt>
-                    <dd>{target.role}</dd>
-                  </div>
-                </dl>
-              </>
-            )}
-          </div>
-        )}
+        <div className="game-result__target" aria-live="polite">
+          {isLoadingTarget && <p role="status">Révélation de la cible…</p>}
+          {targetError && (
+            <div className="game-guess__error" role="alert">
+              <p>{targetError}</p>
+              <button className="game-button game-button--secondary" type="button" onClick={onRetryTarget}>
+                Réessayer
+              </button>
+            </div>
+          )}
+          {!isWon && target && (
+            <>
+              <h3>C’était :</h3>
+              <dl>
+                <div>
+                  <dt>Surnom</dt>
+                  <dd>{target.surnom}</dd>
+                </div>
+                <div>
+                  <dt>Promo entrante</dt>
+                  <dd>{enXA(target.promoEntrante)}</dd>
+                </div>
+                <div>
+                  <dt>Pupitre</dt>
+                  <dd>{target.pupitre}</dd>
+                </div>
+                <div>
+                  <dt>Rôle</dt>
+                  <dd>{target.role}</dd>
+                </div>
+              </dl>
+            </>
+          )}
+        </div>
 
         <button className="game-button" type="button" onClick={onReplay} autoFocus>
           Rejouer

@@ -26,6 +26,7 @@ function GameSession({
   const [history, setHistory] = useState([])
   const [etat, setEtat] = useState('en_cours')
   const [coupsRestants, setCoupsRestants] = useState(game.coupsRestants)
+  const [winningSurname, setWinningSurname] = useState('')
   const [target, setTarget] = useState(null)
   const [isLoadingTarget, setIsLoadingTarget] = useState(false)
   const [targetError, setTargetError] = useState('')
@@ -63,7 +64,11 @@ function GameSession({
     setEtat(result.etat)
     setCoupsRestants(result.coupsRestants)
 
-    if (result.etat === 'perdu') {
+    if (result.etat === 'gagne') {
+      setWinningSurname(result.surnom.valeur)
+    }
+
+    if (result.etat === 'gagne' || result.etat === 'perdu') {
       await loadTarget()
     }
 
@@ -128,6 +133,7 @@ function GameSession({
           gameState={etat}
           guessCount={history.length}
           target={target}
+          winningSurname={winningSurname}
           isLoadingTarget={isLoadingTarget}
           targetError={targetError}
           onRetryTarget={loadTarget}

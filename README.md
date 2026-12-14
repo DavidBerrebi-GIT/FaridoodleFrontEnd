@@ -89,13 +89,13 @@ equal, and `1` when higher/after it. The surname direction is omitted when
 compared without case or accent differences. Repeated valid guesses consume a
 proposal; unknown Fanfaron IDs and malformed requests do not.
 
-When a game is lost, the frontend requests
+When a game is won or lost, the frontend requests
 `GET /parties/{partieId}/cible`. This endpoint returns only the target's public
 game attributes (`surnom`, `promoEntrante`, `pupitre`, `role`) and must verify
-that the authenticated account owns the game and that its state is `perdu`.
-Return `404` for an unknown game or one owned by another account, and `409` if
-the current account's game is not lost. The target must not be included in the
-creation or guess responses before the loss.
+that the authenticated account owns the game and that its state is `gagne` or
+`perdu`. Return `404` for an unknown game or one owned by another account, and
+`409` if the current account's game is still in progress. The target must not
+be included in the creation or guess responses before the game ends.
 
 Authentication is a prerequisite for these game endpoints and is not yet
 implemented in the frontend. The API must derive the account identity from its
