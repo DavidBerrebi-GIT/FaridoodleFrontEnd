@@ -67,6 +67,8 @@ export async function fetchFilterOptions(signal) {
 export async function createGame({
   promoMin,
   promoMax,
+  pupitre,
+  role,
   maxPropositions,
   indiceOrdreSurnom,
 }) {
@@ -76,6 +78,8 @@ export async function createGame({
     body: JSON.stringify({
       promoMin,
       promoMax,
+      pupitre,
+      role,
       maxPropositions,
       indiceOrdreSurnom,
     }),

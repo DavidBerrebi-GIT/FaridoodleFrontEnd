@@ -43,14 +43,18 @@ The setup screen creates a server-managed game with `POST /parties`:
 {
   "promoMin": 2020,
   "promoMax": 2026,
+  "pupitre": null,
+  "role": null,
   "maxPropositions": 10,
   "indiceOrdreSurnom": true
 }
 ```
 
 `promoMin` and `promoMax` are inclusive. The server selects uniformly among all
-Fanfaron in that range; the range does not restrict guesses. `maxPropositions`
-is `5`, `10`, `15`, or `-1` for unlimited. The creation response must include a
+Fanfaron in that range, optionally restricted to the selected `pupitre` and/or
+`role`. Send `null` for either attribute when it should not restrict the target.
+These setup restrictions do not restrict guesses. `maxPropositions` is `5`,
+`10`, `15`, or `-1` for unlimited. The creation response must include a
 non-empty `partieId` and the initial `coupsRestants` (`-1` for unlimited).
 Creating a game abandons the account's previous active game while preserving
 its proposal history.

@@ -23,6 +23,8 @@ function GameSetupPanel({
   const [promoRange, setPromoRange] = useState(null)
   const [maxPropositions, setMaxPropositions] = useState(10)
   const [indiceOrdreSurnom, setIndiceOrdreSurnom] = useState(true)
+  const [pupitre, setPupitre] = useState('')
+  const [role, setRole] = useState('')
   const minPromoIndex = Math.min(promoRange?.min ?? 0, lastPromoIndex)
   const maxPromoIndex = Math.min(promoRange?.max ?? lastPromoIndex, lastPromoIndex)
   const rangeStart = lastPromoIndex ? (minPromoIndex / lastPromoIndex) * 100 : 0
@@ -55,6 +57,8 @@ function GameSetupPanel({
       promoMax: promoValues[maxPromoIndex],
       maxPropositions,
       indiceOrdreSurnom,
+      pupitre: pupitre || null,
+      role: role || null,
     })
   }
 
@@ -136,6 +140,44 @@ function GameSetupPanel({
               </span>
             </div>
           </fieldset>
+
+          <div className="game-setup__attributes">
+            <label className="game-setup__field" htmlFor="game-setup-pupitre">
+              Pupitre de la cible
+              <select
+                className="game-filter__select"
+                id="game-setup-pupitre"
+                value={pupitre}
+                disabled={isDisabled}
+                onChange={(event) => setPupitre(event.target.value)}
+              >
+                <option value="">Tous les pupitres</option>
+                {(options?.pupitre ?? []).map((value) => (
+                  <option value={value} key={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="game-setup__field" htmlFor="game-setup-role">
+              Rôle de la cible
+              <select
+                className="game-filter__select"
+                id="game-setup-role"
+                value={role}
+                disabled={isDisabled}
+                onChange={(event) => setRole(event.target.value)}
+              >
+                <option value="">Tous les rôles</option>
+                {(options?.role ?? []).map((value) => (
+                  <option value={value} key={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
 
           <label className="game-setup__field" htmlFor="game-setup-max-propositions">
             Nombre maximal de propositions

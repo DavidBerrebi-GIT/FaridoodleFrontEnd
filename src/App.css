@@ -272,6 +272,16 @@
   gap: 6px;
 }
 
+.game-setup__attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-setup__attributes .game-setup__field {
+  max-width: none;
+}
+
 .game-setup__checkbox {
   display: flex;
   align-items: flex-start;
@@ -733,6 +743,10 @@
   }
 
   .game-filter__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .game-setup__attributes {
     grid-template-columns: 1fr;
   }
 
