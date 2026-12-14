@@ -1,5 +1,5 @@
 import { useState } from 'react'
-
+import {enXA} from '../utils/promoEntrante'
 const GUESS_LIMIT_OPTIONS = [
   { value: 5, label: '5 propositions' },
   { value: 10, label: '10 propositions' },
@@ -133,10 +133,10 @@ function GameSetupPanel({
             </div>
             <div className="game-setup__range-values" aria-live="polite">
               <span>
-                Minimum : <strong>{promoValues[minPromoIndex]}</strong>
+                Minimum : <strong>{enXA(promoValues[minPromoIndex])}</strong>
               </span>
               <span>
-                Maximum : <strong>{promoValues[maxPromoIndex]}</strong>
+                Maximum : <strong>{enXA(promoValues[maxPromoIndex])}</strong>
               </span>
             </div>
           </fieldset>

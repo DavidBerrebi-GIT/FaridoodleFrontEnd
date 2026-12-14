@@ -154,7 +154,7 @@ export async function postProposition(partieId, fanfaronId, signal) {
     })
 
   if (!hasExpectedShape) {
-    throw new Error('La réponse du serveur ne contient pas les résultats de partie attendus.')
+    throw new Error('La réponse du serveur ne contient pas les résultats de partie attendus.\n' + JSON.stringify(guessData))
   }
 
   return guessData
