@@ -236,13 +236,6 @@ function GuessPanel({
         </p>
       )}
 
-      {!isLoading && !error && !query.trim() && (
-        <p className="game-guess__suggestions" role="status">
-          {hasActiveFilters
-            ? 'Cliquez sur le champ pour voir les surnoms filtrés, ou commencez à saisir.'
-            : 'Saisissez quelques lettres ou activez un filtre pour afficher des suggestions.'}
-        </p>
-      )}
     </section>
   )
 }
